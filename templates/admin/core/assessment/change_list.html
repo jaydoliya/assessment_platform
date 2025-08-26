@@ -1,0 +1,6 @@
+{% extends 'admin/change_list.html' %}
+{% block object-tools %}
+    <a href="{% url 'admin:assign_assessment' %}" class="btn">Assign Assessment</a>
+    <a href="{% url 'admin:export_results' %}" class="btn">Export Results</a>
+    {{ block.super }}
+{% endblock %}

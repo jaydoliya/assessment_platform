@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h1>Admin Dashboard</h1>
+    <h2>Candidates</h2>
+    <ul>
+        {% for candidate in candidates %}
+            <li>{{ candidate.name }} - {{ candidate.email }}</li>
+        {% endfor %}
+    </ul>
+    <h2>Assessments</h2>
+    <ul>
+        {% for assessment in assessments %}
+            <li>{{ assessment.title }} ({{ assessment.num_questions }} questions, {{ assessment.duration_minutes }} mins)</li>
+        {% endfor %}
+    </ul>
+    <h2>Assignments</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Assessment</th>
+                <th>Total Questions</th>
+                <th>Questions Answered</th>
+                <th>Correct Answers</th>
+                <th>Incorrect/Unanswered</th>
+                <th>Score</th>
+                <th>Completed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assignment in assignments %}
+                <tr>
+                    <td>{{ assignment.candidate.name }}</td>
+                    <td>{{ assignment.assessment.title }}</td>
+                    <td>{{ assignment.assessment.num_questions }}</td>
+                    <td>{{ assignment.responses.count }}</td>
+                    <td>{{ assignment.responses.filter(is_correct=True).count }}</td>
+                    <td>{{ assignment.responses.filter(is_correct=False).count }}</td>
+                    <td>{{ assignment.score|default:"N/A" }}</td>
+                    <td>{{ assignment.completed|yesno:"Yes,No" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
